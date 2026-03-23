@@ -1,0 +1,12 @@
+{
+  "name": "ambulance-backend",
+  "version": "1.0.0",
+  "description": "Ambulance driver registration and Leaflet navigation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

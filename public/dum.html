@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dummy Ambulance Navigation</title>
+<style>
+  body { background:#222; color:white; font-family:sans-serif; }
+  #map { width:600px; height:400px; background:#444; position:relative; margin-top:20px; }
+  .marker { width:20px; height:20px; background:red; border-radius:50%; position:absolute; transform:translate(-50%, -50%); }
+  .hospital { width:20px; height:20px; background:green; border-radius:50%; position:absolute; transform:translate(-50%, -50%); }
+</style>
+</head>
+<body>
+
+<h2>Dummy Ambulance Navigation</h2>
+
+<label>Pickup:</label>
+<select id="pickup">
+  <option value="50,50">Vajarahalli</option>
+  <option value="100,100">Dodkalsandra</option>
+  <option value="200,50">KK Cross</option>
+</select>
+
+<label>Hospital:</label>
+<select id="hospital">
+  <option value="500,350">Zymus Hospital</option>
+  <option value="550,300">Ritu Hospital</option>
+</select>
+
+<button onclick="startNavigation()">Start Navigation</button>
+
+<div id="map">
+  <div id="ambulance" class="marker"></div>
+  <div id="hospitalMarker" class="hospital"></div>
+</div>
+
+<script>
+function startNavigation() {
+  const pickup = document.getElementById("pickup").value.split(",").map(Number);
+  const hospital = document.getElementById("hospital").value.split(",").map(Number);
+
+  const ambulance = document.getElementById("ambulance");
+  const hospitalMarker = document.getElementById("hospitalMarker");
+
+  // Position ambulance and hospital markers
+  ambulance.style.left = pickup[0] + "px";
+  ambulance.style.top = pickup[1] + "px";
+
+  hospitalMarker.style.left = hospital[0] + "px";
+  hospitalMarker.style.top = hospital[1] + "px";
+
+  // Animate ambulance
+  const steps = 100;
+  let step = 0;
+  const dx = (hospital[0]-pickup[0])/steps;
+  const dy = (hospital[1]-pickup[1])/steps;
+
+  const interval = setInterval(()=>{
+    if(step >= steps){
+      clearInterval(interval);
+      alert("Ambulance has reached the hospital!");
+      return;
+    }
+    const x = pickup[0] + dx*step;
+    const y = pickup[1] + dy*step;
+    ambulance.style.left = x + "px";
+    ambulance.style.top = y + "px";
+    step++;
+  }, 100); // moves every 100ms
+}
+</script>
+
+</body>
+</html>
